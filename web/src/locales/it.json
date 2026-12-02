@@ -656,6 +656,8 @@
       "double-click-edit-description": "Apri i tuoi memo nell'editor con un doppio clic.",
       "label": "Preferenze",
       "language-description": "Aggiorna immediatamente la lingua dell'interfaccia e la salva sul tuo account.",
+      "show-sidebar-tags": "Mostra i tag nella barra laterale",
+      "show-sidebar-tags-description": "Mostra i tuoi tag nella barra laterale. Nasconderli non cambia nient'altro dei tag.",
       "link-preview-description": "Mostra una scheda di anteprima sotto i link semplici ovunque vengano mostrati i memo.",
       "memo-defaults-description": "Imposta le impostazioni predefinite utilizzate durante la composizione di nuovi promemoria.",
       "memo-defaults-title": "Impostazioni predefinite del promemoria",

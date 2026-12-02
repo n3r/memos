@@ -50,6 +50,8 @@ message GeneralUserSetting {
   string theme = 3;
   // Whether the official client should save metadata from future media uploads.
   bool save_media_metadata = 4;
+  // Whether the official client should hide the Tags section of its sidebar.
+  bool hide_sidebar_tags = 5;
 }
 
 message EditorUserSetting {

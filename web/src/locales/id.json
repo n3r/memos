@@ -536,6 +536,8 @@
       "double-click-edit-description": "Buka memo Anda sendiri di editor dengan mengekliknya dua kali.",
       "label": "Preferensi",
       "language-description": "Memperbarui bahasa antarmuka secara instan dan menyimpannya ke akun Anda.",
+      "show-sidebar-tags": "Tampilkan tag di sidebar",
+      "show-sidebar-tags-description": "Tampilkan tag Anda di sidebar. Menyembunyikannya tidak mengubah hal lain tentang tag.",
       "link-preview-description": "Tampilkan kartu pratinjau di bawah tautan polos di mana pun memo ditampilkan.",
       "memo-defaults-description": "Mengatur default yang digunakan saat membuat memo baru.",
       "memo-defaults-title": "Default memo",

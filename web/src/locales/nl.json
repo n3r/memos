@@ -655,6 +655,8 @@
       "double-click-edit-description": "Open je eigen memo's in de editor door erop te dubbelklikken.",
       "label": "Voorkeuren",
       "language-description": "Werkt de interfacetaal onmiddellijk bij en slaat deze op in uw account.",
+      "show-sidebar-tags": "Labels tonen in de zijbalk",
+      "show-sidebar-tags-description": "Toon uw labels in de zijbalk. Ze verbergen verandert verder niets aan labels.",
       "link-preview-description": "Toon een voorbeeldkaart onder kale links overal waar memo's worden weergegeven.",
       "memo-defaults-description": "Stel de standaardinstellingen in die worden gebruikt bij het opstellen van nieuwe memo's.",
       "memo-defaults-title": "Standaardinstellingen voor memo's",

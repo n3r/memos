@@ -656,6 +656,8 @@
       "double-click-edit-description": "Ouvrez vos propres mémos dans l'éditeur en double-cliquant dessus.",
       "label": "Préférences",
       "language-description": "Met à jour immédiatement la langue de l'interface et l'enregistre sur votre compte.",
+      "show-sidebar-tags": "Afficher les tags dans la barre latérale",
+      "show-sidebar-tags-description": "Afficher vos tags dans la barre latérale. Les masquer ne change rien d'autre aux tags.",
       "link-preview-description": "Afficher une carte d'aperçu sous les liens bruts partout où des mémos sont affichés.",
       "memo-defaults-description": "Définissez les valeurs par défaut utilisées lors de la rédaction de nouveaux mémos.",
       "memo-defaults-title": "Valeurs par défaut du mémo",

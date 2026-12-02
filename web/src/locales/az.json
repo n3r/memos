@@ -1037,6 +1037,8 @@
       "double-click-edit-description": "Öz memolarınızı iki dəfə klikləyərək redaktorda açın.",
       "label": "Tərcihlər",
       "language-description": "İnterfeys dilini dərhal yeniləyir və hesabınızda yadda saxlayır.",
+      "show-sidebar-tags": "Etiketləri yan paneldə göstər",
+      "show-sidebar-tags-description": "Etiketlərinizi yan paneldə göstər. Onları gizlətmək etiketlərdə başqa heç nəyi dəyişmir.",
       "link-preview-description": "Memolar harada göstərilirsə, çılpaq keçidlərin altında önizləmə kartı göstər.",
       "memo-defaults-description": "Yeni qeyd yazarkən istifadə olunan defolt dəyərləri təyin edin.",
       "memo-defaults-title": "Qeyd üçün defoltlar",

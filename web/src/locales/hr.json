@@ -656,6 +656,8 @@
       "double-click-edit-description": "Otvorite vlastite bilješke u uređivaču dvostrukim klikom.",
       "label": "Postavke",
       "language-description": "Odmah ažurira jezik sučelja i sprema ga na vaš račun.",
+      "show-sidebar-tags": "Prikaži tagove na bočnoj traci",
+      "show-sidebar-tags-description": "Prikaži svoje tagove na bočnoj traci. Njihovo skrivanje ne mijenja ništa drugo kod tagova.",
       "link-preview-description": "Prikaži karticu pregleda ispod golih poveznica gdje god se prikazuju bilješke.",
       "memo-defaults-description": "Postavite zadane postavke koje se koriste pri sastavljanju novih bilješki.",
       "memo-defaults-title": "Zadane postavke bilješke",

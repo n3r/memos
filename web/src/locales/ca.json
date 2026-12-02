@@ -656,6 +656,8 @@
       "double-click-edit-description": "Obriu les vostres notes a l'editor fent-hi doble clic.",
       "label": "Preferències",
       "language-description": "Actualitza l'idioma de la interfície immediatament i el desa al vostre compte.",
+      "show-sidebar-tags": "Mostra les etiquetes a la barra lateral",
+      "show-sidebar-tags-description": "Mostra les vostres etiquetes a la barra lateral. Amagar-les no canvia res més de les etiquetes.",
       "link-preview-description": "Mostra una targeta de previsualització sota els enllaços nus allà on es mostrin notes.",
       "memo-defaults-description": "Estableix els valors predeterminats que s'utilitzen per redactar memòries noves.",
       "memo-defaults-title": "Memo per defecte",

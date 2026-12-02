@@ -657,6 +657,8 @@
       "double-click-edit-description": "Odprite svoje zapiske v urejevalniku z dvojnim klikom.",
       "label": "Nastavitve",
       "language-description": "Takoj posodobi jezik vmesnika in ga shrani v vaš račun.",
+      "show-sidebar-tags": "Prikaži značke v stranski vrstici",
+      "show-sidebar-tags-description": "Prikaži svoje značke v stranski vrstici. Njihovo skrivanje pri značkah ne spremeni ničesar drugega.",
       "link-preview-description": "Prikaži kartico predogleda pod golimi povezavami povsod, kjer so prikazani zapiski.",
       "memo-defaults-description": "Nastavite privzete nastavitve, ki se uporabljajo pri sestavljanju novih beležk.",
       "memo-defaults-title": "Privzete nastavitve beležke",

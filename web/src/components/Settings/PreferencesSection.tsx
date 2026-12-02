@@ -84,6 +84,18 @@ const PreferencesSection = () => {
     );
   };
 
+  // Stored as hide_sidebar_tags so an account that never chose keeps the section.
+  const handleShowSidebarTagsChange = (showSidebarTags: boolean) => {
+    updateUserGeneralSetting(
+      { generalSetting: { hideSidebarTags: !showSidebarTags }, updateMask: ["hide_sidebar_tags"] },
+      {
+        onSuccess: async () => {
+          await refetchSettings();
+        },
+      },
+    );
+  };
+
   // Provide default values if setting is not loaded yet
   const setting: UserSetting_GeneralSetting =
     generalSetting ||
@@ -104,6 +116,18 @@ const PreferencesSection = () => {
 
           <SettingListItem label={t("setting.preference.theme")} description={t("setting.preference.theme-description")}>
             <ThemeSelect value={setting.theme} onValueChange={handleThemeChange} />
+          </SettingListItem>
+
+          <SettingListItem
+            label={t("setting.preference.show-sidebar-tags")}
+            description={t("setting.preference.show-sidebar-tags-description")}
+          >
+            <Switch
+              aria-label={t("setting.preference.show-sidebar-tags")}
+              checked={!setting.hideSidebarTags}
+              disabled={isUpdatingGeneralSetting}
+              onCheckedChange={handleShowSidebarTagsChange}
+            />
           </SettingListItem>
         </SettingList>
       </SettingGroup>

@@ -1037,6 +1037,8 @@
       "double-click-edit-description": "Open your own memos in the editor by double-clicking them.",
       "label": "Preferences",
       "language-description": "Updates the interface language immediately and saves it to your account.",
+      "show-sidebar-tags": "Show tags in sidebar",
+      "show-sidebar-tags-description": "List your tags in the sidebar. Hiding them changes nothing else about tags.",
       "link-preview-description": "Show a preview card under bare links wherever memos are displayed.",
       "memo-defaults-description": "Set the defaults used when composing new memos.",
       "memo-defaults-title": "Memo defaults",

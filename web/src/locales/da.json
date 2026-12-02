@@ -819,6 +819,8 @@
       "double-click-edit-description": "Åbn dine egne memoer i editoren ved at dobbeltklikke på dem.",
       "label": "Præferencer",
       "language-description": "Opdaterer grænsefladesproget med det samme og gemmer det på din konto.",
+      "show-sidebar-tags": "Vis tags i sidebjælken",
+      "show-sidebar-tags-description": "Vis dine tags i sidebjælken. At skjule dem ændrer intet andet ved tags.",
       "link-preview-description": "Vis et forhåndsvisningskort under rene links, hvor end memoer vises.",
       "memo-defaults-description": "Indstil de standardindstillinger, der bruges, når du komponerer nye notater.",
       "memo-defaults-title": "Memo standarder",
