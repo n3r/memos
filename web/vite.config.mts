@@ -1,9 +1,10 @@
-import babel from "@rolldown/plugin-babel";
-import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { readdirSync } from "node:fs";
+import babel from "@rolldown/plugin-babel";
+import tailwindcss from "@tailwindcss/vite";
+import { tidenSourceMaps } from "@tiden/telemetry-sourcemaps";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { resolve } from "path";
 import { defineConfig, type ProxyOptions } from "vite";
-import tailwindcss from "@tailwindcss/vite";
 import { serviceWorker } from "./vite/service-worker.mts";
 
 let devProxyServer = "http://localhost:8081";
@@ -20,6 +21,12 @@ const answerBadGatewayWhenDown: ProxyOptions["configure"] = (proxy) => {
   });
 };
 
+// Source maps go to Tiden only from builds that carry an API token and a product, such as a release
+// build in CI. They are emitted hidden and deleted after the upload, so none ship in the binary.
+const uploadSourceMaps = Boolean(process.env.TIDEN_API_TOKEN && process.env.TIDEN_PRODUCT_ID);
+// `pnpm release` builds straight into the Go server's embedded assets; other builds use dist.
+const buildDir = process.env.npm_lifecycle_event === "release" ? "../server/frontend/dist" : "dist";
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -32,6 +39,18 @@ export default defineConfig({
       publicDir: resolve(import.meta.dirname, "public"),
       locales: readdirSync(resolve(import.meta.dirname, "src/locales")).map((file) => file.replace(/\.json$/, "")),
     }),
+    ...(uploadSourceMaps
+      ? [
+          tidenSourceMaps.vite({
+            url: process.env.TIDEN_URL || "https://app.tiden.ai",
+            productId: process.env.TIDEN_PRODUCT_ID as string,
+            authToken: process.env.TIDEN_API_TOKEN as string,
+            release: process.env.VITE_TIDEN_RELEASE || undefined,
+            outDir: buildDir,
+            filesToDeleteAfterUpload: [`${buildDir}/**/*.map`],
+          }),
+        ]
+      : []),
   ],
   server: {
     host: "0.0.0.0",
@@ -73,6 +92,7 @@ export default defineConfig({
     },
   },
   build: {
+    sourcemap: uploadSourceMaps ? "hidden" : false,
     rolldownOptions: {
       output: {
         codeSplitting: {

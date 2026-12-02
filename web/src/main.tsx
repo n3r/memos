@@ -20,10 +20,14 @@ import { getReachability, onReachable, startReachabilityMonitor } from "@/lib/of
 import { syncImageCache, trimViews } from "@/lib/offline/reading-copy";
 import { registerServiceWorker } from "@/lib/offline/register-sw";
 import { queryClient } from "@/lib/query-client";
+import { initTelemetry } from "@/lib/telemetry";
 import { toast } from "@/lib/toast";
 import router from "./router";
 import { applyLocaleEarly, useTranslate } from "./utils/i18n";
 import { applyThemeEarly } from "./utils/theme";
+
+// Report errors from the first line on, when the build carries a Tiden DSN.
+initTelemetry();
 
 // Apply theme and locale early to prevent flash
 applyThemeEarly();

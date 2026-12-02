@@ -131,6 +131,7 @@ func runServer() error {
 		Version:        version.GetCurrentVersion(),
 		Commit:         version.Commit,
 	}
+	initTiden(instanceProfile.Version)
 
 	allowPrivateWebhooks := viper.GetBool("allow-private-webhooks")
 	//nolint:staticcheck // The deprecated CLI/env input remains supported for upgrade compatibility.

@@ -26,6 +26,7 @@ require (
 	github.com/openai/openai-go/v3 v3.108.0
 	github.com/pion/opus v0.1.0
 	github.com/pkg/errors v0.9.1
+	github.com/qase-tms/tiden-telemetry-go v0.2.0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 	github.com/stretchr/testify v1.12.1

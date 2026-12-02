@@ -9,6 +9,7 @@ import (
 
 	"connectrpc.com/connect"
 	pkgerrors "github.com/pkg/errors"
+	tiden "github.com/qase-tms/tiden-telemetry-go"
 	"google.golang.org/grpc/metadata"
 
 	"github.com/usememos/memos/server/auth"
@@ -180,8 +181,15 @@ func (in *RecoveryInterceptor) WrapUnary(next connect.UnaryFunc) connect.UnaryFu
 				err = connect.NewError(connect.CodeInternal, pkgerrors.New("internal server error"))
 			}
 		}()
-		return next(ctx, req)
+		return callReportingPanics(ctx, req, next)
 	}
+}
+
+// callReportingPanics reports a handler panic to Tiden with the stack of the code that panicked,
+// then passes the panic on to the recovery above. With Tiden off it passes it on unchanged.
+func callReportingPanics(ctx context.Context, req connect.AnyRequest, next connect.UnaryFunc) (connect.AnyResponse, error) {
+	defer tiden.Recover()
+	return next(ctx, req)
 }
 
 func (*RecoveryInterceptor) WrapStreamingClient(next connect.StreamingClientFunc) connect.StreamingClientFunc {
