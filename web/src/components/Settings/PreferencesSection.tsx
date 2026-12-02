@@ -21,7 +21,11 @@ import SettingSection from "./SettingSection";
 const PreferencesSection = () => {
   const t = useTranslate();
   const { currentUser, userGeneralSetting: generalSetting, refetchSettings } = useAuth();
-  const { mutate: updateUserGeneralSetting, isPending: isUpdatingGeneralSetting } = useUpdateUserGeneralSetting(currentUser?.name);
+  const {
+    mutate: updateUserGeneralSetting,
+    mutateAsync: saveUserGeneralSetting,
+    isPending: isUpdatingGeneralSetting,
+  } = useUpdateUserGeneralSetting(currentUser?.name);
   const devicePreferences = useDevicePreferences();
 
   // Turning the reading copy off deletes it at once; turning it on lets it fill again.
@@ -86,18 +90,16 @@ const PreferencesSection = () => {
     );
   };
 
-  // Stored as hide_sidebar_tags so an account that never chose keeps the section.
-  const handleShowSidebarTagsChange = (showSidebarTags: boolean) => {
-    updateUserGeneralSetting(
-      { generalSetting: { hideSidebarTags: !showSidebarTags }, updateMask: ["hide_sidebar_tags"] },
-      {
-        onSuccess: async () => {
-          await refetchSettings();
-        },
-        // The switch follows the saved value, so a failed save would otherwise look like a click that did nothing.
-        onError: (error) => showErrorToast(getErrorMessage(error)),
-      },
-    );
+  // Stored as hide_sidebar_tags so an account that never chose keeps the section. The switch follows the
+  // saved value, so a failure would otherwise look like a click that did nothing. Awaited rather than
+  // passed to mutate(): its callbacks are dropped once this page closes or another preference saves.
+  const handleShowSidebarTagsChange = async (showSidebarTags: boolean) => {
+    try {
+      await saveUserGeneralSetting({ generalSetting: { hideSidebarTags: !showSidebarTags }, updateMask: ["hide_sidebar_tags"] });
+      await refetchSettings();
+    } catch (error) {
+      showErrorToast(getErrorMessage(error));
+    }
   };
 
   // Provide default values if setting is not loaded yet
@@ -130,7 +132,7 @@ const PreferencesSection = () => {
               aria-label={t("setting.preference.show-sidebar-tags")}
               checked={!setting.hideSidebarTags}
               disabled={isUpdatingGeneralSetting}
-              onCheckedChange={handleShowSidebarTagsChange}
+              onCheckedChange={(checked) => void handleShowSidebarTagsChange(checked)}
             />
           </SettingListItem>
         </SettingList>
