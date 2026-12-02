@@ -4,7 +4,9 @@ import { useMemo } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { updateDevicePreferences, useDevicePreferences } from "@/hooks/useDevicePreferences";
 import { useUpdateUserGeneralSetting } from "@/hooks/useUserQueries";
+import { getErrorMessage } from "@/lib/error";
 import { canKeepReadingCopy, clearReadingCopy, syncImageCache } from "@/lib/offline/reading-copy";
+import { showErrorToast } from "@/lib/toast";
 import { UserSetting_GeneralSetting, UserSetting_GeneralSettingSchema } from "@/types/proto/api/user_service_pb";
 import { loadLocale, useTranslate } from "@/utils/i18n";
 import { convertVisibilityFromString, DEFAULT_VISIBILITY_OPTIONS } from "@/utils/memo";
@@ -92,6 +94,8 @@ const PreferencesSection = () => {
         onSuccess: async () => {
           await refetchSettings();
         },
+        // The switch follows the saved value, so a failed save would otherwise look like a click that did nothing.
+        onError: (error) => showErrorToast(getErrorMessage(error)),
       },
     );
   };

@@ -13,8 +13,11 @@ const DEFAULT_GENERAL_SETTING = {
 const mocks = vi.hoisted(() => ({
   mutate: vi.fn(),
   refetchSettings: vi.fn(),
+  showErrorToast: vi.fn(),
   generalSetting: {} as Record<string, unknown>,
 }));
+
+vi.mock("@/lib/toast", () => ({ showErrorToast: mocks.showErrorToast }));
 
 vi.mock("@/contexts/AuthContext", () => ({
   useAuth: () => ({
@@ -44,6 +47,8 @@ import PreferencesSection from "@/components/Settings/PreferencesSection";
 describe("PreferencesSection", () => {
   beforeEach(() => {
     mocks.mutate.mockReset();
+    mocks.showErrorToast.mockReset();
+    mocks.refetchSettings.mockReset();
     mocks.generalSetting = { ...DEFAULT_GENERAL_SETTING };
     localStorage.clear();
   });
@@ -76,6 +81,19 @@ describe("PreferencesSection", () => {
       generalSetting: { hideSidebarTags: false },
       updateMask: ["hide_sidebar_tags"],
     });
+  });
+
+  it("reports a failed sidebar tags save instead of leaving the switch silently unchanged", () => {
+    mocks.mutate.mockImplementation((_variables, options: { onError?: (error: unknown) => void }) => {
+      options.onError?.(new Error("server said no"));
+    });
+    render(<PreferencesSection />);
+
+    fireEvent.click(screen.getByRole("switch", { name: "setting.preference.show-sidebar-tags" }));
+
+    expect(mocks.showErrorToast).toHaveBeenCalledWith("server said no");
+    expect(mocks.refetchSettings).not.toHaveBeenCalled();
+    expect(screen.getByRole("switch", { name: "setting.preference.show-sidebar-tags" })).toBeChecked();
   });
 
   it("updates the account setting with the save_media_metadata field mask", () => {
