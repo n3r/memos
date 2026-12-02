@@ -68,9 +68,14 @@ const waitForPreviewAssets = async (node: HTMLElement) => {
   );
 };
 
-export const buildMemoShareImageFileName = (memoName: string) => {
-  const suffix = memoName.split("/").pop() || "memo";
-  return `memo-${suffix}.png`;
+/** Names the image after the memo's first words, so a folder of shared images reads like the memos. */
+export const buildMemoShareImageFileName = (content: string) => {
+  const words = content
+    .split("\n")[0]
+    .toLowerCase()
+    .match(/[a-z0-9]+/g)!
+    .slice(0, 6);
+  return `${words.join("-")}.png`;
 };
 
 export const getMemoSharePreviewWidth = (cardWidth: number) => {

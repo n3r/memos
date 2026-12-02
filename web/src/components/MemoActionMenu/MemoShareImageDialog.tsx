@@ -38,13 +38,14 @@ const MemoShareImageDialog = ({ open, onOpenChange }: MemoShareImageDialogProps)
   }, []);
 
   const handleDownload = useCallback(async () => {
+    const fileName = buildMemoShareImageFileName(memo.content);
     setIsRendering(true);
     try {
       const blob = await createShareBlob();
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = buildMemoShareImageFileName(memo.name);
+      anchor.download = fileName;
       anchor.click();
       URL.revokeObjectURL(url);
       toast.add({ title: t("memo.share.image-downloaded"), type: "success" });
@@ -53,7 +54,7 @@ const MemoShareImageDialog = ({ open, onOpenChange }: MemoShareImageDialogProps)
     } finally {
       setIsRendering(false);
     }
-  }, [createShareBlob, memo.name, t]);
+  }, [createShareBlob, memo.content, t]);
 
   const handleNativeShare = useCallback(async () => {
     if (typeof navigator.share !== "function") {
@@ -63,7 +64,7 @@ const MemoShareImageDialog = ({ open, onOpenChange }: MemoShareImageDialogProps)
     setIsRendering(true);
     try {
       const blob = await createShareBlob();
-      const file = new File([blob], buildMemoShareImageFileName(memo.name), { type: "image/png" });
+      const file = new File([blob], buildMemoShareImageFileName(memo.content), { type: "image/png" });
       if (typeof navigator.canShare === "function" && !navigator.canShare({ files: [file] })) {
         showErrorToast(t("memo.share.image-share-failed"));
         return;
@@ -80,7 +81,7 @@ const MemoShareImageDialog = ({ open, onOpenChange }: MemoShareImageDialogProps)
     } finally {
       setIsRendering(false);
     }
-  }, [createShareBlob, memo.content, memo.name, t]);
+  }, [createShareBlob, memo.content, t]);
 
   const supportsNativeShare =
     typeof navigator !== "undefined" && typeof navigator.share === "function" && typeof navigator.canShare === "function";

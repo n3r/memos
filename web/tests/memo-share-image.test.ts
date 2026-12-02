@@ -128,9 +128,10 @@ describe("memo share image utilities", () => {
     vi.mocked(toBlob).mockResolvedValue(new Blob(["preview"], { type: "image/png" }));
   });
 
-  it("builds filenames from memo resource names", () => {
-    expect(buildMemoShareImageFileName("memos/abc123")).toBe("memo-abc123.png");
-    expect(buildMemoShareImageFileName("")).toBe("memo-memo.png");
+  it("names images after the memo's first words", () => {
+    expect(buildMemoShareImageFileName("Weekly review: shipped the tag picker today\nNotes")).toBe(
+      "weekly-review-shipped-the-tag-picker.png",
+    );
   });
 
   it("clamps preview and dialog widths", () => {
