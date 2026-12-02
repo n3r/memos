@@ -2,6 +2,8 @@ package api
 
 import (
 	"context"
+	"fmt"
+	"regexp"
 
 	"github.com/pkg/errors"
 	"google.golang.org/grpc/codes"
@@ -134,11 +136,24 @@ func newMemoWebhookRequest(hook *storepb.WebhooksUserSetting_Webhook, activityTy
 // a narrow one.
 const memoSnippetLength = 160
 
+// checklistItem matches a task list item and captures its check mark.
+var checklistItem = regexp.MustCompile(`(?m)^\s*[-*+] \[([ xX])\] `)
+
 func (s *APIService) getMemoContentSnippet(content string) (string, error) {
 	// Use goldmark service for snippet generation
 	snippet, err := s.MarkdownService.GenerateSnippet([]byte(content), memoSnippetLength)
 	if err != nil {
 		return "", errors.Wrap(err, "failed to generate snippet")
+	}
+	// A checklist leads its snippet with its progress, so it reads as "2/5 done" at a glance.
+	if items := checklistItem.FindAllStringSubmatch(content, -1); len(items) > 0 {
+		done := 0
+		for _, item := range items {
+			if item[2] != " " {
+				done++
+			}
+		}
+		snippet = fmt.Sprintf("%d/%d done · %s", done, len(items), snippet)
 	}
 	return snippet, nil
 }
