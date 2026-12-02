@@ -113,6 +113,75 @@ func TestGeneralUserSettingSaveMediaMetadata(t *testing.T) {
 	require.False(t, updated.GetGeneralSetting().GetSaveMediaMetadata())
 }
 
+func TestGeneralUserSettingHideSidebarTags(t *testing.T) {
+	ctx := context.Background()
+	ts := NewTestService(t)
+	defer ts.Cleanup()
+
+	alice, err := ts.CreateRegularUser(ctx, "sidebar-alice")
+	require.NoError(t, err)
+	bob, err := ts.CreateRegularUser(ctx, "sidebar-bob")
+	require.NoError(t, err)
+	aliceCtx := ts.CreateUserContext(ctx, alice.ID)
+	bobCtx := ts.CreateUserContext(ctx, bob.ID)
+	aliceSetting := "users/sidebar-alice/settings/GENERAL"
+	bobSetting := "users/sidebar-bob/settings/GENERAL"
+	updateAlice := func(general *apipb.UserSetting_GeneralSetting, paths ...string) *apipb.UserSetting {
+		t.Helper()
+		updated, err := ts.Service.UpdateUserSetting(aliceCtx, &apipb.UpdateUserSettingRequest{
+			UserSetting: &apipb.UserSetting{
+				Name:  aliceSetting,
+				Value: &apipb.UserSetting_GeneralSetting_{GeneralSetting: general},
+			},
+			UpdateMask: &fieldmaskpb.FieldMask{Paths: paths},
+		})
+		require.NoError(t, err)
+		return updated
+	}
+
+	// An account that never chose shows the sidebar's tags.
+	defaultSetting, err := ts.Service.GetUserSetting(aliceCtx, &apipb.GetUserSettingRequest{Name: aliceSetting})
+	require.NoError(t, err)
+	require.False(t, defaultSetting.GetGeneralSetting().GetHideSidebarTags())
+
+	updateAlice(&apipb.UserSetting_GeneralSetting{SaveMediaMetadata: true}, "save_media_metadata")
+	updated := updateAlice(&apipb.UserSetting_GeneralSetting{HideSidebarTags: true}, "hide_sidebar_tags")
+	require.True(t, updated.GetGeneralSetting().GetHideSidebarTags())
+	require.True(t, updated.GetGeneralSetting().GetSaveMediaMetadata())
+	require.Equal(t, "PRIVATE", updated.GetGeneralSetting().GetMemoVisibility())
+
+	// A later read, as after a reload or a new sign-in, returns the stored choice.
+	listed, err := ts.Service.ListUserSettings(aliceCtx, &apipb.ListUserSettingsRequest{Parent: api.BuildUserName(alice.Username)})
+	require.NoError(t, err)
+	require.Len(t, listed.UserSettings, 1)
+	require.True(t, listed.UserSettings[0].GetGeneralSetting().GetHideSidebarTags())
+
+	// Another field's update leaves the choice alone.
+	updated = updateAlice(&apipb.UserSetting_GeneralSetting{Locale: "ja"}, "locale")
+	require.True(t, updated.GetGeneralSetting().GetHideSidebarTags())
+
+	// Another account is unaffected, and cannot change Alice's choice.
+	bobGeneral, err := ts.Service.GetUserSetting(bobCtx, &apipb.GetUserSettingRequest{Name: bobSetting})
+	require.NoError(t, err)
+	require.False(t, bobGeneral.GetGeneralSetting().GetHideSidebarTags())
+	_, err = ts.Service.UpdateUserSetting(bobCtx, &apipb.UpdateUserSettingRequest{
+		UserSetting: &apipb.UserSetting{
+			Name:  aliceSetting,
+			Value: &apipb.UserSetting_GeneralSetting_{GeneralSetting: &apipb.UserSetting_GeneralSetting{}},
+		},
+		UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"hide_sidebar_tags"}},
+	})
+	require.Error(t, err)
+	require.Contains(t, err.Error(), "permission denied")
+
+	updated = updateAlice(&apipb.UserSetting_GeneralSetting{HideSidebarTags: false}, "hide_sidebar_tags")
+	require.False(t, updated.GetGeneralSetting().GetHideSidebarTags())
+	reread, err := ts.Service.GetUserSetting(aliceCtx, &apipb.GetUserSettingRequest{Name: aliceSetting})
+	require.NoError(t, err)
+	require.False(t, reread.GetGeneralSetting().GetHideSidebarTags())
+	require.Equal(t, "ja", reread.GetGeneralSetting().GetLocale())
+}
+
 func TestUserTagSettings(t *testing.T) {
 	ctx := context.Background()
 	ts := NewTestService(t)

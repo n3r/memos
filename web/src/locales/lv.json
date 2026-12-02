@@ -821,6 +821,8 @@
       "double-click-edit-description": "Atveriet savas piezīmes redaktorā ar dubultklikšķi.",
       "label": "Preferences",
       "language-description": "Nekavējoties atjaunina saskarnes valodu un saglabā to jūsu kontā.",
+      "show-sidebar-tags": "Rādīt tagus sānu joslā",
+      "show-sidebar-tags-description": "Rādīt jūsu tagus sānu joslā. To paslēpšana nemaina neko citu tagos.",
       "link-preview-description": "Rādīt priekšskatījuma kartīti zem kailām saitēm visur, kur tiek rādītas piezīmes.",
       "memo-defaults-description": "Iestatiet noklusējuma iestatījumus, kas tiek izmantoti, veidojot jaunas piezīmes.",
       "memo-defaults-title": "Atgādņu noklusējuma iestatījumi",

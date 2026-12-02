@@ -656,6 +656,8 @@
       "double-click-edit-description": "Abra os seus próprios memos no editor com um duplo clique.",
       "label": "Preferências",
       "language-description": "Atualiza o idioma da interface imediatamente e salva-o em sua conta.",
+      "show-sidebar-tags": "Mostrar etiquetas na barra lateral",
+      "show-sidebar-tags-description": "Mostrar as suas etiquetas na barra lateral. Ocultá-las não altera mais nada nas etiquetas.",
       "link-preview-description": "Mostrar um cartão de pré-visualização sob ligações soltas onde quer que os memos sejam apresentados.",
       "memo-defaults-description": "Defina os padrões usados ​​ao redigir novos memorandos.",
       "memo-defaults-title": "Padrões de memorando",

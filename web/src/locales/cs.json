@@ -657,6 +657,8 @@
       "double-click-edit-description": "Otevřete své poznámky v editoru dvojklikem.",
       "label": "Předvolby",
       "language-description": "Okamžitě aktualizuje jazyk rozhraní a uloží jej do vašeho účtu.",
+      "show-sidebar-tags": "Zobrazit štítky v postranním panelu",
+      "show-sidebar-tags-description": "Zobrazovat vaše štítky v postranním panelu. Jejich skrytí na štítcích nic jiného nemění.",
       "link-preview-description": "Zobrazovat kartu s náhledem pod holými odkazy všude, kde se poznámky zobrazují.",
       "memo-defaults-description": "Nastavte výchozí hodnoty používané při vytváření nových poznámek.",
       "memo-defaults-title": "Výchozí nastavení poznámek",

@@ -655,6 +655,8 @@
       "double-click-edit-description": "Åpne dine egne notater i redigeringsverktøyet ved å dobbeltklikke på dem.",
       "label": "Innstillinger",
       "language-description": "Oppdaterer grensesnittspråket umiddelbart og lagrer det på kontoen din.",
+      "show-sidebar-tags": "Vis tagger i sidefeltet",
+      "show-sidebar-tags-description": "Vis taggene dine i sidefeltet. Å skjule dem endrer ikke noe annet ved tagger.",
       "link-preview-description": "Vis et forhåndsvisningskort under rene lenker overalt der notater vises.",
       "memo-defaults-description": "Angi standardinnstillingene som brukes når du skriver nye notater.",
       "memo-defaults-title": "Memo standarder",

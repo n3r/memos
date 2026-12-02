@@ -823,6 +823,8 @@
       "double-click-edit-description": "Atidarykite savo užrašus rengyklėje dukart spustelėję.",
       "label": "Parinktys",
       "language-description": "Nedelsiant atnaujina sąsajos kalbą ir išsaugo ją paskyroje.",
+      "show-sidebar-tags": "Rodyti žymas šoninėje juostoje",
+      "show-sidebar-tags-description": "Rodyti jūsų žymas šoninėje juostoje. Jas paslėpus, niekas kita žymose nepasikeičia.",
       "link-preview-description": "Rodyti peržiūros kortelę po plikomis nuorodomis visur, kur rodomi užrašai.",
       "memo-defaults-description": "Nustatykite numatytuosius nustatymus, naudojamus kuriant naujas pastabas.",
       "memo-defaults-title": "Atmintinės numatytosios nuostatos",

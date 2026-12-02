@@ -4,7 +4,9 @@ import { useMemo } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { updateDevicePreferences, useDevicePreferences } from "@/hooks/useDevicePreferences";
 import { useUpdateUserGeneralSetting } from "@/hooks/useUserQueries";
+import { getErrorMessage } from "@/lib/error";
 import { canKeepReadingCopy, clearReadingCopy, syncImageCache } from "@/lib/offline/reading-copy";
+import { showErrorToast } from "@/lib/toast";
 import { UserSetting_GeneralSetting, UserSetting_GeneralSettingSchema } from "@/types/proto/api/user_service_pb";
 import { loadLocale, useTranslate } from "@/utils/i18n";
 import { convertVisibilityFromString, DEFAULT_VISIBILITY_OPTIONS } from "@/utils/memo";
@@ -19,7 +21,11 @@ import SettingSection from "./SettingSection";
 const PreferencesSection = () => {
   const t = useTranslate();
   const { currentUser, userGeneralSetting: generalSetting, refetchSettings } = useAuth();
-  const { mutate: updateUserGeneralSetting, isPending: isUpdatingGeneralSetting } = useUpdateUserGeneralSetting(currentUser?.name);
+  const {
+    mutate: updateUserGeneralSetting,
+    mutateAsync: saveUserGeneralSetting,
+    isPending: isUpdatingGeneralSetting,
+  } = useUpdateUserGeneralSetting(currentUser?.name);
   const devicePreferences = useDevicePreferences();
 
   // Turning the reading copy off deletes it at once; turning it on lets it fill again.
@@ -84,6 +90,18 @@ const PreferencesSection = () => {
     );
   };
 
+  // Stored as hide_sidebar_tags so an account that never chose keeps the section. The switch follows the
+  // saved value, so a failure would otherwise look like a click that did nothing. Awaited rather than
+  // passed to mutate(): its callbacks are dropped once this page closes or another preference saves.
+  const handleShowSidebarTagsChange = async (showSidebarTags: boolean) => {
+    try {
+      await saveUserGeneralSetting({ generalSetting: { hideSidebarTags: !showSidebarTags }, updateMask: ["hide_sidebar_tags"] });
+      await refetchSettings();
+    } catch (error) {
+      showErrorToast(getErrorMessage(error));
+    }
+  };
+
   // Provide default values if setting is not loaded yet
   const setting: UserSetting_GeneralSetting =
     generalSetting ||
@@ -104,6 +122,18 @@ const PreferencesSection = () => {
 
           <SettingListItem label={t("setting.preference.theme")} description={t("setting.preference.theme-description")}>
             <ThemeSelect value={setting.theme} onValueChange={handleThemeChange} />
+          </SettingListItem>
+
+          <SettingListItem
+            label={t("setting.preference.show-sidebar-tags")}
+            description={t("setting.preference.show-sidebar-tags-description")}
+          >
+            <Switch
+              aria-label={t("setting.preference.show-sidebar-tags")}
+              checked={!setting.hideSidebarTags}
+              disabled={isUpdatingGeneralSetting}
+              onCheckedChange={(checked) => void handleShowSidebarTagsChange(checked)}
+            />
           </SettingListItem>
         </SettingList>
       </SettingGroup>

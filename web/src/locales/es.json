@@ -656,6 +656,8 @@
       "double-click-edit-description": "Abre tus propias notas en el editor haciendo doble clic en ellas.",
       "label": "Preferencias",
       "language-description": "Actualiza el idioma de la interfaz inmediatamente y lo guarda en su cuenta.",
+      "show-sidebar-tags": "Mostrar etiquetas en la barra lateral",
+      "show-sidebar-tags-description": "Mostrar sus etiquetas en la barra lateral. Ocultarlas no cambia nada más de las etiquetas.",
       "link-preview-description": "Mostrar una tarjeta de vista previa bajo los enlaces sueltos allí donde se muestren notas.",
       "memo-defaults-description": "Establezca los valores predeterminados utilizados al redactar nuevas notas.",
       "memo-defaults-title": "Valores predeterminados de notas",

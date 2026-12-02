@@ -657,6 +657,8 @@
       "double-click-edit-description": "Otwieraj własne notatki w edytorze, klikając je dwukrotnie.",
       "label": "Preferencje",
       "language-description": "Natychmiast aktualizuje język interfejsu i zapisuje go na Twoim koncie.",
+      "show-sidebar-tags": "Pokazuj tagi na pasku bocznym",
+      "show-sidebar-tags-description": "Pokazuj Twoje tagi na pasku bocznym. Ich ukrycie nie zmienia niczego innego w tagach.",
       "link-preview-description": "Pokazuj kartę podglądu pod samymi linkami wszędzie tam, gdzie wyświetlane są notatki.",
       "memo-defaults-description": "Ustaw wartości domyślne używane podczas tworzenia nowych notatek.",
       "memo-defaults-title": "Domyślne ustawienia notatki",

@@ -655,6 +655,8 @@
       "double-click-edit-description": "自分のメモをダブルクリックしてエディターで開きます。",
       "label": "設定",
       "language-description": "インターフェイス言語をすぐに更新し、アカウントに保存します。",
+      "show-sidebar-tags": "サイドバーにタグを表示",
+      "show-sidebar-tags-description": "サイドバーにタグの一覧を表示します。非表示にしても、タグのそれ以外の動作は変わりません。",
       "link-preview-description": "メモが表示されるすべての場所で、単独のリンクの下にプレビューカードを表示します。",
       "memo-defaults-description": "新しいメモを作成するときに使用するデフォルトを設定します。",
       "memo-defaults-title": "メモのデフォルト",

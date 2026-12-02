@@ -1073,6 +1073,8 @@
       "double-click-edit-description": "Opne dine eigne notat i redigeringsverktøyet ved å dobbeltklikke på dei.",
       "label": "Brukarval",
       "language-description": "Endrar grensesnittspråket med ein gong og lagrar det på kontoen din.",
+      "show-sidebar-tags": "Vis emneknaggar i sidestolpen",
+      "show-sidebar-tags-description": "Vis emneknaggane dine i sidestolpen. Å gøyma dei endrar ikkje noko anna ved emneknaggar.",
       "link-preview-description": "Vis eit førehandsvisingskort under reine lenkjer overalt der notat vert viste.",
       "memo-defaults-description": "Vel standardane som vert nytta når du skriv nye notat.",
       "memo-defaults-title": "Notatstandardar",

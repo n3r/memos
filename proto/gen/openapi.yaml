@@ -6039,6 +6039,11 @@ components:
                     description: |-
                         Optional. Whether the official client should save metadata from future
                          media uploads.
+                hideSidebarTags:
+                    type: boolean
+                    description: |-
+                        Optional. Whether the official client should hide the Tags section of
+                         its sidebar. Tags keep working everywhere else.
             description: GeneralSetting holds general user preferences.
         UserSetting_TagMetadata:
             type: object

@@ -819,6 +819,8 @@
       "double-click-edit-description": "Ava oma memod redaktoris topeltklõpsuga.",
       "label": "Eelistused",
       "language-description": "Värskendab koheselt liidese keelt ja salvestab selle teie kontole.",
+      "show-sidebar-tags": "Näita silte külgribal",
+      "show-sidebar-tags-description": "Näita oma silte külgribal. Nende peitmine ei muuda siltide juures midagi muud.",
       "link-preview-description": "Näita eelvaatekaarti paljaste linkide all kõikjal, kus memosid kuvatakse.",
       "memo-defaults-description": "Määrake uute memode koostamisel kasutatavad vaikeseaded.",
       "memo-defaults-title": "Memo vaikeseaded",

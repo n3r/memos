@@ -823,6 +823,8 @@
       "double-click-edit-description": "Otvorte svoje poznámky v editore dvojitým kliknutím.",
       "label": "Predvoľby",
       "language-description": "Okamžite aktualizuje jazyk rozhrania a uloží ho do vášho účtu.",
+      "show-sidebar-tags": "Zobrazovať tagy v bočnom paneli",
+      "show-sidebar-tags-description": "Zobrazovať vaše tagy v bočnom paneli. Ich skrytie na tagoch nič iné nemení.",
       "link-preview-description": "Zobrazovať kartu s náhľadom pod holými odkazmi všade, kde sa poznámky zobrazujú.",
       "memo-defaults-description": "Nastavte predvolené hodnoty používané pri vytváraní nových poznámok.",
       "memo-defaults-title": "Predvolené nastavenia poznámok",

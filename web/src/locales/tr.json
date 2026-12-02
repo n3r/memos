@@ -840,6 +840,8 @@
       "double-click-edit-description": "Kendi notlarının üzerine çift tıklayarak doğrudan düzenlemeye geç.",
       "label": "Tercihler",
       "language-description": "Arayüz dilini anında günceller ve hesabına kaydeder.",
+      "show-sidebar-tags": "Etiketleri kenar çubuğunda göster",
+      "show-sidebar-tags-description": "Etiketlerini kenar çubuğunda göster. Gizlemek etiketlerle ilgili başka hiçbir şeyi değiştirmez.",
       "link-preview-description": "Notlarda geçen yalın bağlantıların altında önizleme kartı göster.",
       "memo-defaults-description": "Yeni not oluştururken kullanılacak varsayılanları belirle.",
       "memo-defaults-title": "Not varsayılanları",

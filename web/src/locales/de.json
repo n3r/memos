@@ -655,6 +655,8 @@
       "double-click-edit-description": "Öffne deine eigenen Memos per Doppelklick im Editor.",
       "label": "Einstellungen",
       "language-description": "Aktualisiert die Sprache der Benutzeroberfläche sofort und speichert sie in Ihrem Konto.",
+      "show-sidebar-tags": "Tags in der Seitenleiste anzeigen",
+      "show-sidebar-tags-description": "Ihre Tags in der Seitenleiste auflisten. Das Ausblenden ändert sonst nichts an Tags.",
       "link-preview-description": "Unter reinen Links überall dort eine Vorschaukarte anzeigen, wo Memos angezeigt werden.",
       "memo-defaults-description": "Legen Sie die Standardeinstellungen fest, die beim Verfassen neuer Memos verwendet werden.",
       "memo-defaults-title": "Memo-Standardwerte",

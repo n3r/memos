@@ -819,6 +819,8 @@
       "double-click-edit-description": "Avaa omat muistiinpanosi editorissa kaksoisnapsauttamalla niitä.",
       "label": "Asetukset",
       "language-description": "Päivittää käyttöliittymän kielen välittömästi ja tallentaa sen tilillesi.",
+      "show-sidebar-tags": "Näytä tunnisteet sivupalkissa",
+      "show-sidebar-tags-description": "Näytä tunnisteesi sivupalkissa. Niiden piilottaminen ei muuta tunnisteista mitään muuta.",
       "link-preview-description": "Näytä esikatselukortti paljaiden linkkien alla kaikkialla, missä muistiinpanoja näytetään.",
       "memo-defaults-description": "Aseta oletusasetukset, joita käytetään luotaessa uusia muistioita.",
       "memo-defaults-title": "Muistiinpanon oletusasetukset",
