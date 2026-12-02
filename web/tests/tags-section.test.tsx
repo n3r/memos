@@ -5,11 +5,68 @@ import { SIDEBAR_ROW_BOX_CLASSES, SIDEBAR_ROW_COUNT_RAIL_CLASSES, SIDEBAR_ROW_SL
 import TagsSection from "@/components/AppSidebar/TagsSection";
 import { MemoFilterProvider } from "@/contexts/MemoFilterContext";
 
+const auth = vi.hoisted(() => ({ userGeneralSetting: undefined as { hideSidebarTags: boolean } | undefined }));
+
 vi.mock("@/utils/i18n", () => ({ useTranslate: () => (key: string) => key }));
+vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => auth }));
+
+const renderSection = (tagCount: Record<string, number> = { a: 2, "a/b": 1 }) => {
+  const ui = () => (
+    <MemoryRouter>
+      <MemoFilterProvider>
+        <TagsSection tagCount={tagCount} scope="home" />
+      </MemoFilterProvider>
+    </MemoryRouter>
+  );
+  const result = render(ui());
+  return { ...result, rerender: () => result.rerender(ui()) };
+};
 
 describe("TagsSection", () => {
   beforeEach(() => {
     localStorage.clear();
+    auth.userGeneralSetting = undefined;
+  });
+
+  it("hides the whole section when the account turns sidebar tags off", () => {
+    auth.userGeneralSetting = { hideSidebarTags: true };
+    const { container } = renderSection();
+
+    expect(container).toBeEmptyDOMElement();
+    expect(screen.queryByRole("heading", { name: "common.tags" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "common.tags: common.more" })).not.toBeInTheDocument();
+  });
+
+  it("shows the section before settings load, for a signed-out visitor, and for an account that keeps it on", () => {
+    // No general setting: settings have not loaded yet, or nobody is signed in.
+    const { rerender } = renderSection();
+    expect(screen.getByRole("heading", { name: "common.tags", level: 2 })).toBeInTheDocument();
+
+    auth.userGeneralSetting = { hideSidebarTags: false };
+    rerender();
+    expect(screen.getByRole("heading", { name: "common.tags", level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "#a/b, setting.tags.used-count" })).toBeInTheDocument();
+  });
+
+  it("comes back as it was, in tree mode with the same branches expanded", () => {
+    localStorage.setItem("tag-view-as-tree", "true");
+    auth.userGeneralSetting = { hideSidebarTags: false };
+    const { rerender } = renderSection();
+    fireEvent.click(screen.getByLabelText("common.expand #a"));
+    expect(screen.getByRole("button", { name: "#a/b, setting.tags.used-count" })).toBeInTheDocument();
+
+    auth.userGeneralSetting = { hideSidebarTags: true };
+    rerender();
+    expect(screen.queryByRole("tree")).not.toBeInTheDocument();
+    // Hiding the section leaves its stored layout and expansion alone.
+    expect(localStorage.getItem("tag-view-as-tree")).toBe("true");
+    expect(JSON.parse(localStorage.getItem("tag-tree-expanded:home") ?? "null")?.expanded).toEqual(["a"]);
+
+    auth.userGeneralSetting = { hideSidebarTags: false };
+    rerender();
+    expect(screen.getByRole("tree")).toBeInTheDocument();
+    expect(screen.getByLabelText("common.collapse #a")).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: "#a/b, setting.tags.used-count" })).toBeInTheDocument();
   });
 
   it("keeps the title count-free and uses the shared section action grammar", () => {

@@ -1,6 +1,7 @@
 import { Button, Menu, Tooltip } from "@usememos/ui";
 import { ListTreeIcon, MoreHorizontalIcon } from "lucide-react";
 import { forwardRef, useMemo } from "react";
+import { useAuth } from "@/contexts/AuthContext";
 import { useMemoFilterContext } from "@/contexts/MemoFilterContext";
 import { useLocalStorage, useOverflowTitle } from "@/hooks";
 import { cn } from "@/lib/utils";
@@ -71,13 +72,17 @@ const FlatTagRow = ({ tag, amount, active, ariaLabel, onClick }: FlatTagRowProps
 
 const TagsSection = ({ tagCount, onSelect, scope }: Props) => {
   const t = useTranslate();
+  const { userGeneralSetting } = useAuth();
   const { getFiltersByFactor, addFilter, removeFilter } = useMemoFilterContext();
   const [treeMode, setTreeMode] = useLocalStorage<boolean>("tag-view-as-tree", false);
   const activeTags = new Set(getFiltersByFactor("tagSearch").map((filter) => filter.value));
   const activeTag = activeTags.values().next().value as string | undefined;
   const tags = useMemo(() => Object.entries(tagCount).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])), [tagCount]);
 
-  if (tags.length === 0) {
+  // The account hid the section in Preferences. Shown until its settings say otherwise, so a
+  // signed-out visitor still sees it. Tree mode and expanded branches stay stored in this
+  // browser, so turning the section back on shows it as it was.
+  if (userGeneralSetting?.hideSidebarTags || tags.length === 0) {
     return null;
   }
 

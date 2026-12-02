@@ -520,6 +520,11 @@ message UserSetting {
     // Optional. Whether the official client should save metadata from future
     // media uploads.
     bool save_media_metadata = 4 [(google.api.field_behavior) = OPTIONAL];
+
+    // Optional. Whether the official client leaves the Tags section out of the
+    // sidebar. Defaults to false, which shows the section. Other tag features
+    // do not read it.
+    bool hide_sidebar_tags = 5 [(google.api.field_behavior) = OPTIONAL];
   }
 
   // WebhooksSetting holds a user's webhooks.
@@ -597,8 +602,8 @@ message UpdateUserSettingRequest {
   UserSetting user_setting = 1 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The fields to update, relative to the setting value. GENERAL
-  // supports locale, memo_visibility, theme and save_media_metadata; TAGS
-  // supports tags.
+  // supports locale, memo_visibility, theme, save_media_metadata and
+  // hide_sidebar_tags; TAGS supports tags.
   google.protobuf.FieldMask update_mask = 2 [(google.api.field_behavior) = REQUIRED];
 }
 
