@@ -6,6 +6,8 @@ import (
 
 	"github.com/stretchr/testify/require"
 	colorpb "google.golang.org/genproto/googleapis/type/color"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	apipb "github.com/usememos/memos/proto/gen/api"
@@ -111,6 +113,73 @@ func TestGeneralUserSettingSaveMediaMetadata(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.False(t, updated.GetGeneralSetting().GetSaveMediaMetadata())
+}
+
+func TestGeneralUserSettingHideSidebarTags(t *testing.T) {
+	ctx := context.Background()
+	ts := NewTestService(t)
+	defer ts.Cleanup()
+
+	owner, err := ts.CreateRegularUser(ctx, "sidebar-owner")
+	require.NoError(t, err)
+	other, err := ts.CreateRegularUser(ctx, "sidebar-other")
+	require.NoError(t, err)
+	ownerSetting := "users/sidebar-owner/settings/GENERAL"
+	otherSetting := "users/sidebar-other/settings/GENERAL"
+
+	update := func(userCtx context.Context, name string, general *apipb.UserSetting_GeneralSetting, paths ...string) (*apipb.UserSetting, error) {
+		return ts.Service.UpdateUserSetting(userCtx, &apipb.UpdateUserSettingRequest{
+			UserSetting: &apipb.UserSetting{
+				Name:  name,
+				Value: &apipb.UserSetting_GeneralSetting_{GeneralSetting: general},
+			},
+			UpdateMask: &fieldmaskpb.FieldMask{Paths: paths},
+		})
+	}
+	hidden := func(userID int32, name string) bool {
+		setting, err := ts.Service.GetUserSetting(ts.CreateUserContext(ctx, userID), &apipb.GetUserSettingRequest{Name: name})
+		require.NoError(t, err)
+		return setting.GetGeneralSetting().GetHideSidebarTags()
+	}
+
+	// An account that never chose shows the section.
+	require.False(t, hidden(owner.ID, ownerSetting))
+
+	ownerCtx := ts.CreateUserContext(ctx, owner.ID)
+	updated, err := update(ownerCtx, ownerSetting, &apipb.UserSetting_GeneralSetting{HideSidebarTags: true}, "hide_sidebar_tags")
+	require.NoError(t, err)
+	require.True(t, updated.GetGeneralSetting().GetHideSidebarTags())
+	require.Equal(t, "en", updated.GetGeneralSetting().GetLocale())
+	require.Equal(t, "PRIVATE", updated.GetGeneralSetting().GetMemoVisibility())
+
+	// Stored on the server: a fresh request context, as after a reload or a new sign-in, reads it back.
+	require.True(t, hidden(owner.ID, ownerSetting))
+	listed, err := ts.Service.ListUserSettings(ts.CreateUserContext(ctx, owner.ID), &apipb.ListUserSettingsRequest{Parent: "users/sidebar-owner"})
+	require.NoError(t, err)
+	require.Len(t, listed.UserSettings, 1)
+	require.True(t, listed.UserSettings[0].GetGeneralSetting().GetHideSidebarTags())
+
+	// Updating another general field keeps the choice, even when the request carries a stale value for it.
+	updated, err = update(ownerCtx, ownerSetting, &apipb.UserSetting_GeneralSetting{Locale: "ja", HideSidebarTags: false}, "locale")
+	require.NoError(t, err)
+	require.Equal(t, "ja", updated.GetGeneralSetting().GetLocale())
+	require.True(t, updated.GetGeneralSetting().GetHideSidebarTags())
+
+	// Another account keeps its own default and can neither read nor change the owner's choice.
+	require.False(t, hidden(other.ID, otherSetting))
+	otherCtx := ts.CreateUserContext(ctx, other.ID)
+	_, err = ts.Service.GetUserSetting(otherCtx, &apipb.GetUserSettingRequest{Name: ownerSetting})
+	require.Equal(t, codes.PermissionDenied, status.Code(err))
+	_, err = update(otherCtx, ownerSetting, &apipb.UserSetting_GeneralSetting{HideSidebarTags: false}, "hide_sidebar_tags")
+	require.Equal(t, codes.PermissionDenied, status.Code(err))
+	require.True(t, hidden(owner.ID, ownerSetting))
+
+	// Turning it back on is stored the same way.
+	updated, err = update(ownerCtx, ownerSetting, &apipb.UserSetting_GeneralSetting{HideSidebarTags: false}, "hide_sidebar_tags")
+	require.NoError(t, err)
+	require.False(t, updated.GetGeneralSetting().GetHideSidebarTags())
+	require.False(t, hidden(owner.ID, ownerSetting))
+	require.Equal(t, "ja", updated.GetGeneralSetting().GetLocale())
 }
 
 func TestUserTagSettings(t *testing.T) {

@@ -2701,8 +2701,8 @@ paths:
                   in: query
                   description: |-
                     Required. The fields to update, relative to the setting value. GENERAL
-                     supports locale, memo_visibility, theme and save_media_metadata; TAGS
-                     supports tags.
+                     supports locale, memo_visibility, theme, save_media_metadata and
+                     hide_sidebar_tags; TAGS supports tags.
                   schema:
                     type: string
                     format: field-mask
@@ -6039,6 +6039,12 @@ components:
                     description: |-
                         Optional. Whether the official client should save metadata from future
                          media uploads.
+                hideSidebarTags:
+                    type: boolean
+                    description: |-
+                        Optional. Whether the official client leaves the Tags section out of the
+                         sidebar. Defaults to false, which shows the section. Other tag features
+                         do not read it.
             description: GeneralSetting holds general user preferences.
         UserSetting_TagMetadata:
             type: object

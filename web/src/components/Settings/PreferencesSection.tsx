@@ -4,7 +4,9 @@ import { useMemo } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { updateDevicePreferences, useDevicePreferences } from "@/hooks/useDevicePreferences";
 import { useUpdateUserGeneralSetting } from "@/hooks/useUserQueries";
+import { handleError } from "@/lib/error";
 import { canKeepReadingCopy, clearReadingCopy, syncImageCache } from "@/lib/offline/reading-copy";
+import { showErrorToast } from "@/lib/toast";
 import { UserSetting_GeneralSetting, UserSetting_GeneralSettingSchema } from "@/types/proto/api/user_service_pb";
 import { loadLocale, useTranslate } from "@/utils/i18n";
 import { convertVisibilityFromString, DEFAULT_VISIBILITY_OPTIONS } from "@/utils/memo";
@@ -19,7 +21,11 @@ import SettingSection from "./SettingSection";
 const PreferencesSection = () => {
   const t = useTranslate();
   const { currentUser, userGeneralSetting: generalSetting, refetchSettings } = useAuth();
-  const { mutate: updateUserGeneralSetting, isPending: isUpdatingGeneralSetting } = useUpdateUserGeneralSetting(currentUser?.name);
+  const {
+    mutate: updateUserGeneralSetting,
+    mutateAsync: updateUserGeneralSettingAsync,
+    isPending: isUpdatingGeneralSetting,
+  } = useUpdateUserGeneralSetting(currentUser?.name);
   const devicePreferences = useDevicePreferences();
 
   // Turning the reading copy off deletes it at once; turning it on lets it fill again.
@@ -84,6 +90,23 @@ const PreferencesSection = () => {
     );
   };
 
+  // The switch shows the saved value, so a save that fails leaves it where it was and says so.
+  // Awaited here rather than through mutate's callbacks, which stop once the page closes: the
+  // toast still appears when the user has already left Preferences.
+  const handleShowSidebarTagsChange = async (showSidebarTags: boolean) => {
+    try {
+      await updateUserGeneralSettingAsync({ generalSetting: { hideSidebarTags: !showSidebarTags }, updateMask: ["hide_sidebar_tags"] });
+    } catch (error) {
+      handleError(error, showErrorToast, { context: t("setting.preference.show-sidebar-tags-save-failed") });
+      return;
+    }
+    try {
+      await refetchSettings();
+    } catch (error) {
+      handleError(error, showErrorToast, { context: t("setting.preference.settings-reload-failed") });
+    }
+  };
+
   // Provide default values if setting is not loaded yet
   const setting: UserSetting_GeneralSetting =
     generalSetting ||
@@ -92,6 +115,7 @@ const PreferencesSection = () => {
       memoVisibility: "PRIVATE",
       theme: "system",
       saveMediaMetadata: false,
+      hideSidebarTags: false,
     });
 
   return (
@@ -104,6 +128,18 @@ const PreferencesSection = () => {
 
           <SettingListItem label={t("setting.preference.theme")} description={t("setting.preference.theme-description")}>
             <ThemeSelect value={setting.theme} onValueChange={handleThemeChange} />
+          </SettingListItem>
+
+          <SettingListItem
+            label={t("setting.preference.show-sidebar-tags")}
+            description={t("setting.preference.show-sidebar-tags-description")}
+          >
+            <Switch
+              aria-label={t("setting.preference.show-sidebar-tags")}
+              checked={!setting.hideSidebarTags}
+              disabled={isUpdatingGeneralSetting}
+              onCheckedChange={(checked) => void handleShowSidebarTagsChange(checked)}
+            />
           </SettingListItem>
         </SettingList>
       </SettingGroup>
